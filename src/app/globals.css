@@ -1,26 +1,46 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f8fa;
-  --foreground: #18181b;
+  --background: #f8fafc;
+  --foreground: #09090b;
+}
+
+.dark {
+  --background: #09090b;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
-* { box-sizing: border-box; }
-button, input, textarea, select { font: inherit; }
-::selection { background: #dbeafe; color: #172554; }
+* {
+  box-sizing: border-box;
+}
 
-.dark { --background: #09090b; --foreground: #fafafa; }
-.dark body { background: #09090b; color: #fafafa; }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #172554;
+}
+
+.dark ::selection {
+  background: #1d4ed8;
+  color: #ffffff;
+}

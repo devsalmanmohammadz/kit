@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored local browser runtime scripts (Apache-2.0 / ISC):
+    "public/pdf.worker.min.mjs",
+    "public/qpdf.js",
   ]),
 ]);
 
